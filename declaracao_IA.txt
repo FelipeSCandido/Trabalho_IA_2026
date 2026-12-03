@@ -1,0 +1,15 @@
+Declaração de utilização de IA (registo corrente)
+
+Ferramenta: Claude (Anthropic).
+
+Fase 1: limpeza e visualização: a ferramenta avaliou e prorpos leves alteraçoes para 
+parte do código da auditoria, 
+da experiência de imputação, e a primeira versão
+das interpretações. O grupo aceitou esta base, reviu cada
+célula, verificou as contagens e percentagens contra a saída do notebook, 
+inspecionou as figuras e escreveu os textos.
+
+Fase 2: preparação e referências: a ferramenta auxiliou o código da 
+Pipeline e das métricas, e propôs a regra curta. A regra foi 
+definida com base nas taxas de urgência do treino, antes de avaliar a validação. O grupo verificou 
+as métricas com o exemplo do Anexo A e executou o notebook do início ao fim.
