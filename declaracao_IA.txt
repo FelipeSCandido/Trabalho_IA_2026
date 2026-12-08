@@ -2,16 +2,15 @@ Declaração de utilização de IA (registo corrente)
 
 Ferramentas: Claude (chat, claude.ai) e Claude Code, ambas da Anthropic.
 
-Fase 1: limpeza e visualização: o Claude Code (Anthropic) avaliou e propôs leves alterações para 
-parte do código da auditoria, 
-da experiência de imputação, e a primeira versão
-das interpretações. O grupo aceitou esta base, reviu cada
-célula, verificou as contagens e percentagens contra a saída do notebook, 
+Fase 1: limpeza e visualização: o Claude Code (Anthropic) avaliou e propôs leves
+alterações para parte do código da auditoria, da experiência de imputação, e a
+primeira versão das interpretações. O grupo aceitou esta base, reviu cada
+célula, verificou as contagens e percentagens contra a saída do notebook,
 inspecionou as figuras e escreveu os textos.
 
-Fase 2: preparação e referências: o Claude Code (Anthropic) auxiliou o código da 
-Pipeline e das métricas, e propôs a regra curta. A regra foi 
-definida com base nas taxas de urgência do treino, antes de avaliar a validação. O grupo verificou 
+Fase 2: preparação e referências: o Claude Code (Anthropic) auxiliou o código da
+Pipeline e das métricas, e propôs a regra curta. A regra foi definida com base
+nas taxas de urgência do treino, antes de avaliar a validação. O grupo verificou
 as métricas com o exemplo do Anexo A e executou o notebook do início ao fim.
 
 Fase 3: modelos, limiares e decisão (secções 5 a 8 do notebook).
@@ -102,20 +101,20 @@ Finalidade e parte incorporada:
   recall não descem quando o limiar baixa; o custo mínimo está a 0,20) que
   imprime a amplitude de custo por configuração; reescreveu a nota da secção 8
   para indicar que regista o momento anterior à avaliação no teste.
-- Claude Code: escreveu o README.txt (versões, organização dos ficheiros,
-  passos de execução e tempo medido) e o requirements.txt (versões exatas).
+- Claude Code: escreveu o README.txt (versões, organização dos ficheiros, passos
+  de execução e tempo medido) e o requirements.txt (versões exatas).
 - Claude Code: no guia de estudo, substituiu as referências às células pela
   secção e pela descrição de cada célula.
 Verificação (com o Claude Code):
-- Execução do notebook do repositório num kernel limpo, sem erros; as saídas
-  das secções 1 a 9 ficaram iguais às anteriores, com exceção das duas células
+- Execução do notebook do repositório num kernel limpo, sem erros; as saídas das
+  secções 1 a 9 ficaram iguais às anteriores, com exceção das duas células
   novas.
 - Teste de reprodutibilidade: cópia, numa pasta temporária fora do repositório,
   apenas do que vai no ZIP (notebook, README.txt, requirements.txt,
-  declaracao_IA.txt e dados/); criação de um ambiente virtual novo com
-  Python 3.12.10 a partir do requirements.txt (com o nbclient e o nbformat
-  instalados à parte, só para executar o notebook sem interface); execução do
-  notebook do início ao fim. As saídas das secções 5 a 9 foram idênticas às do repositório, a
-  pasta figuras/ foi criada com as cinco figuras (iguais, byte a byte, às do
+  declaracao_IA.txt e dados/); criação de um ambiente virtual novo com Python
+  3.12.10 a partir do requirements.txt (com o nbclient e o nbformat instalados à
+  parte, só para executar o notebook sem interface); execução do notebook do
+  início ao fim. As saídas das secções 5 a 9 foram idênticas às do repositório,
+  a pasta figuras/ foi criada com as cinco figuras (iguais, byte a byte, às do
   repositório) e, sem o ficheiro de rótulos, a verificação da secção 2 deu o
   erro previsto. A pasta temporária foi apagada no fim.
