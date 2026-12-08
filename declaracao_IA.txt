@@ -63,3 +63,31 @@ Verificação:
   com os resultados das secções 5 a 8 iguais aos anteriores.
 - A revisão do código e dos rascunhos pelo grupo ainda está por fazer.
 O conjunto de teste não foi avaliado.
+
+Fase 4: avaliação final no teste (secção 9 do notebook).
+Finalidade e parte incorporada:
+- O ficheiro dados/rotulos_teste.csv foi colocado na pasta dados/ pelo grupo.
+- Claude Code: escreveu o código da secção 9 (novo ajuste de raiz do MLP1 em
+  treino + validação, previsões no teste antes de ler os rótulos, junção com
+  dados/rotulos_teste.csv por id_pedido, métricas obrigatórias, matriz de
+  confusão e tabela validação vs teste) e o rascunho do texto "Diferenças entre
+  validação e teste", que ainda tem de ser revisto pelo grupo. Acrescentou a
+  secção 9 ao guia de estudo para a defesa.
+Verificação (com o Claude Code):
+- Antes de usar o teste: confirmação de que o passo anterior estava registado
+  no repositório, de que o notebook corria do início ao fim num kernel limpo,
+  sem erros, e de que a secção 8 mantinha a decisão (MLP1, limiar 0,20, custo
+  médio 0,5050 e F1 0,5390 na validação); verificação apenas estrutural do
+  ficheiro de rótulos (colunas id_pedido e urgente, 600 linhas, ids únicos e
+  iguais aos de teste.csv, valores 0/1), sem calcular proporções nem relações
+  com os atributos; confirmação de que nenhuma célula anterior mencionava os
+  rótulos do teste.
+- No notebook: assert sobre classes_ do modelo final, sobre as 600 linhas
+  casadas na junção (merge com validate="one_to_one") e sobre o custo de
+  validação igual ao registado na decisão.
+- Duas execuções completas num kernel limpo, com métricas de teste idênticas;
+  as saídas das secções 5 a 8 ficaram iguais às anteriores.
+- Depois de ver o resultado do teste não foi alterada a configuração, os
+  atributos, a preparação, a semente nem o limiar; só foi escrito o rascunho
+  do texto de comparação.
+- A revisão do código e do rascunho pelo grupo ainda está por fazer.
