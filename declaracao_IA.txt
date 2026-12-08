@@ -35,10 +35,19 @@ Finalidade e parte incorporada:
   ser revistos pelo grupo.
 - Claude Code: preparou um guia de estudo para a defesa (defesa/GUIA_DEFESA.md),
   que não faz parte da entrega.
+- Claude Code (fecho da decisão antes do teste): acrescentou na secção 5.3 uma
+  célula que verifica na estrutura da AD2 (tree_.feature dos nós internos) se
+  algum indicador de omissão foi usado num corte, e reescreveu a frase da
+  conclusão de acordo com essa verificação; redigiu rascunhos da interpretação
+  da secção 6.2 e da justificação da decisão na secção 8, ainda por rever pelo
+  grupo; atualizou a numeração das células no guia de estudo.
 Verificação:
 - Os resultados das duas implementações coincidiram: MLP1 com limiar 0,20,
   custo médio 0,5050 na validação, matriz de confusão 310 / 143 / 40 / 107
-  (TN / FP / FN / TP) e os mesmos seis casos na análise de erros.
+  (TN / FP / FN / TP) e os mesmos seis casos na análise de erros. Esta
+  coincidência foi verificada pelo Claude (chat), que comparou a sua execução
+  com o relatório do Claude Code; o Claude Code não teve acesso à versão do
+  chat.
 - Com o Claude Code: execução do notebook do início ao fim num kernel limpo, sem
   erros; confirmação, com assert, de que a classe 1 corresponde à segunda coluna
   de predict_proba em todos os modelos e de que as probabilidades iguais a um
@@ -46,5 +55,11 @@ Verificação:
   código das secções 1 a 4 não foi alterado, além da função preprocessador;
   depois das correções de texto, nova execução num kernel limpo, com os
   resultados das secções 5 a 8 iguais aos anteriores.
+- Com o Claude Code, no fecho da decisão: confirmação, com os valores da tabela
+  da secção 6.2, de que em todas as configurações a taxa de sinalização e o
+  recall nunca descem quando o limiar baixa, de que todas têm o custo mínimo a
+  0,20 e de que nenhum pedido da validação tem, na AD1 e na AD2, probabilidade
+  entre 0,65 (inclusive) e 0,80 (exclusive); nova execução num kernel limpo,
+  com os resultados das secções 5 a 8 iguais aos anteriores.
 - A revisão do código e dos rascunhos pelo grupo ainda está por fazer.
 O conjunto de teste não foi avaliado.
