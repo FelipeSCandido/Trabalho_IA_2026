@@ -15,23 +15,36 @@ definida com base nas taxas de urgência do treino, antes de avaliar a validaç�
 as métricas com o exemplo do Anexo A e executou o notebook do início ao fim.
 
 Fase 3: modelos, limiares e decisão (secções 5 a 8 do notebook).
-Finalidade: usámos o Claude (chat, claude.ai) para planear esta fase (as sete
-configurações, a ordem de preferência dentro de cada família, o critério de
-desempate e a estrutura das secções) e o Claude Code para a programação e a
-execução do notebook.
-Parte incorporada: o Claude Code acrescentou o parâmetro indicador à função
-preprocessador (secção 4.1) e escreveu o código das secções 5 a 8: definição e
-treino das configurações, tabela de experiências com limiar 0,50, experiência
-controlada AD1 vs AD2, verificação de classes_, comparação dos cinco limiares,
-seleção com desempates, análise de erros e registo da decisão final. Escreveu
-também os textos descritivos dessas secções (tabela de configurações, critério
-de simplicidade, ausência de ponderação de classes, expectativa da experiência
-controlada e critério de escolha dos casos de erro). As interpretações dos
-resultados ainda não foram escritas e ficam a cargo do grupo.
-Verificação feita até agora (com o Claude Code): execução do notebook do início
-ao fim num kernel limpo, sem erros; confirmação, com assert, de que a classe 1
-corresponde à segunda coluna de predict_proba em todos os modelos; confirmação
-de que as células das secções 1 a 4 não foram alteradas, além da função
-preprocessador; confirmação de que as probabilidades exatamente iguais a um
-limiar ficam classificadas como urgentes (regra >=). A revisão do código e das
-saídas pelo grupo ainda está por fazer. O conjunto de teste não foi avaliado.
+Finalidade e parte incorporada:
+- Claude (chat, claude.ai): desenhou as sete configurações, a ordem de
+  preferência dentro de cada família e o critério de desempate, e implementou e
+  executou uma primeira versão das secções 5 a 8 numa sessão de chat.
+- Claude Code: a partir dessa especificação, reimplementou de forma independente
+  as secções 5 a 8 no notebook. Acrescentou o parâmetro indicador à função
+  preprocessador (secção 4.1) e escreveu o código da definição e do treino das
+  configurações, da tabela de experiências com limiar 0,50, da experiência
+  controlada AD1 vs AD2, da verificação de classes_, da comparação dos cinco
+  limiares, da seleção com desempates, da análise de erros e do registo da
+  decisão final, bem como os textos descritivos dessas secções. É esta versão
+  que está no notebook.
+- Claude Code: corrigiu incoerências de texto nas secções 3 e 4 (omissões em
+  alternativa_disponivel, referências às secções seguintes e justificação da
+  imputação dos categóricos), acrescentou na secção 6.2 a contagem das
+  probabilidades iguais a um limiar e redigiu rascunhos das interpretações das
+  secções 5.2, 5.3, 6.3 e 7. Os rascunhos estão marcados como tal e ainda têm de
+  ser revistos pelo grupo.
+- Claude Code: preparou um guia de estudo para a defesa (defesa/GUIA_DEFESA.md),
+  que não faz parte da entrega.
+Verificação:
+- Os resultados das duas implementações coincidiram: MLP1 com limiar 0,20,
+  custo médio 0,5050 na validação, matriz de confusão 310 / 143 / 40 / 107
+  (TN / FP / FN / TP) e os mesmos seis casos na análise de erros.
+- Com o Claude Code: execução do notebook do início ao fim num kernel limpo, sem
+  erros; confirmação, com assert, de que a classe 1 corresponde à segunda coluna
+  de predict_proba em todos os modelos e de que as probabilidades iguais a um
+  limiar ficam classificadas como urgentes (regra >=); confirmação de que o
+  código das secções 1 a 4 não foi alterado, além da função preprocessador;
+  depois das correções de texto, nova execução num kernel limpo, com os
+  resultados das secções 5 a 8 iguais aos anteriores.
+- A revisão do código e dos rascunhos pelo grupo ainda está por fazer.
+O conjunto de teste não foi avaliado.
