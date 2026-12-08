@@ -15,9 +15,13 @@ Bibliotecas (também em requirements.txt):
   matplotlib 3.11.2
   scikit-learn 1.9.1
   ipykernel 7.4.0  (para executar o notebook num kernel Jupyter)
+  scipy 1.18.1, joblib 1.6.0 e threadpoolctl 3.8.0  (dependências do
+  scikit-learn)
 
-As restantes dependências (por exemplo, scipy, joblib e threadpoolctl, usadas
-pelo scikit-learn) são instaladas automaticamente pelo pip.
+Estas oito versões estão fixadas no requirements.txt, incluindo as três
+dependências do scikit-learn, para que uma nova instalação use as mesmas
+versões com que os resultados foram obtidos. As restantes dependências são
+instaladas automaticamente pelo pip.
 
 
 2. Organização dos ficheiros
