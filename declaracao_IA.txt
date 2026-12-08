@@ -1,8 +1,8 @@
 Declaração de utilização de IA (registo corrente)
 
-Ferramenta: Claude (Anthropic).
+Ferramentas: Claude (chat, claude.ai) e Claude Code, ambas da Anthropic.
 
-Fase 1: limpeza e visualização: a ferramenta avaliou e prorpos leves alteraçoes para 
+Fase 1: limpeza e visualização: a ferramenta avaliou e propôs leves alterações para 
 parte do código da auditoria, 
 da experiência de imputação, e a primeira versão
 das interpretações. O grupo aceitou esta base, reviu cada
@@ -13,3 +13,25 @@ Fase 2: preparação e referências: a ferramenta auxiliou o código da
 Pipeline e das métricas, e propôs a regra curta. A regra foi 
 definida com base nas taxas de urgência do treino, antes de avaliar a validação. O grupo verificou 
 as métricas com o exemplo do Anexo A e executou o notebook do início ao fim.
+
+Fase 3: modelos, limiares e decisão (secções 5 a 8 do notebook).
+Finalidade: usámos o Claude (chat, claude.ai) para planear esta fase (as sete
+configurações, a ordem de preferência dentro de cada família, o critério de
+desempate e a estrutura das secções) e o Claude Code para a programação e a
+execução do notebook.
+Parte incorporada: o Claude Code acrescentou o parâmetro indicador à função
+preprocessador (secção 4.1) e escreveu o código das secções 5 a 8: definição e
+treino das configurações, tabela de experiências com limiar 0,50, experiência
+controlada AD1 vs AD2, verificação de classes_, comparação dos cinco limiares,
+seleção com desempates, análise de erros e registo da decisão final. Escreveu
+também os textos descritivos dessas secções (tabela de configurações, critério
+de simplicidade, ausência de ponderação de classes, expectativa da experiência
+controlada e critério de escolha dos casos de erro). As interpretações dos
+resultados ainda não foram escritas e ficam a cargo do grupo.
+Verificação feita até agora (com o Claude Code): execução do notebook do início
+ao fim num kernel limpo, sem erros; confirmação, com assert, de que a classe 1
+corresponde à segunda coluna de predict_proba em todos os modelos; confirmação
+de que as células das secções 1 a 4 não foram alteradas, além da função
+preprocessador; confirmação de que as probabilidades exatamente iguais a um
+limiar ficam classificadas como urgentes (regra >=). A revisão do código e das
+saídas pelo grupo ainda está por fazer. O conjunto de teste não foi avaliado.
