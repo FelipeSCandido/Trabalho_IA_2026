@@ -14,8 +14,9 @@
 7. [Secção 6 — Limiares e escolha da solução](#7-secção-6--limiares-e-escolha-da-solução)
 8. [Secção 7 — Análise de erros](#8-secção-7--análise-de-erros)
 9. [Secção 8 — Decisão final](#9-secção-8--decisão-final)
-10. [Conceitos](#10-conceitos)
-11. [Cinco alterações justificadas](#11-cinco-alterações-justificadas)
+10. [Secção 9 — Avaliação final no teste](#10-secção-9--avaliação-final-no-teste)
+11. [Conceitos](#11-conceitos)
+12. [Cinco alterações justificadas](#12-cinco-alterações-justificadas)
 
 ---
 
@@ -40,6 +41,7 @@
 | 6.3 Seleção | `In [25]` | `chave_desempate`, `escolhido`, `ID_ESCOLHIDO`, `LIMIAR_ESCOLHIDO` |
 | 7 Erros | `In [26]` a `In [28]` | `matriz`, `casos_erro`, `taxas_cat` |
 | 8 Decisão | `In [29]` | `DECISAO_FINAL` |
+| 9 Teste | `In [30]` a `In [33]` | `cfg_por_id`, `modelo_final`, `prob_teste`, `previsoes_teste`, `rotulos_teste`, `metricas_teste`, `validacao_vs_teste` |
 
 ---
 
@@ -271,7 +273,7 @@ Critério: menor custo; depois maior F1; família (árvore < RF < MLP); ordem; |
 
 MLP1; `hidden_layer_sizes=(8,), alpha=0.001, max_iter=1000`; os 10 atributos; numéricos com mediana + `StandardScaler`, categóricos com `em_falta` + one-hot; semente 42; limiar 0,20. Na validação: custo 0,5050 e F1 0,5390 (`In [29]`).
 
-**O que falta (passo seguinte).** Criar uma nova instância desta configuração, ajustá-la de raiz em treino + validação (mediana, categorias e escala reaprendidas nessa união), aplicá-la ao teste com o limiar 0,20 fixo e só depois comparar com os rótulos.
+**A seguir (secção 9).** Cria-se uma nova instância desta configuração, ajustada de raiz em treino + validação (mediana, categorias e escala reaprendidas nessa união). Aplica-se ao teste com o limiar 0,20 fixo e só depois se compara com os rótulos.
 
 **Perguntas prováveis.**
 - *Porque registar a decisão antes do teste?* Para que o resultado de teste seja uma avaliação independente e não influencie a escolha.
@@ -279,7 +281,43 @@ MLP1; `hidden_layer_sizes=(8,), alpha=0.001, max_iter=1000`; os 10 atributos; nu
 
 ---
 
-## 10. Conceitos
+## 10. Secção 9 — Avaliação final no teste
+
+**O que foi feito.**
+- `In [30]`: lê de novo `teste.csv` e usa só `X_teste = teste[ATRIBUTOS]`. Cria uma instância nova do MLP1 com `criar_pipeline` e ajusta-a em `pd.concat([treino, validacao])`, ou seja, 2 400 pedidos. Captura os avisos, regista `n_iter_` e confirma `classes_` com `assert`.
+- `In [31]`: calcula as probabilidades e as classes previstas no teste (limiar 0,20, regra `>=`) **antes** de ler os rótulos.
+- `In [32]`: só então lê `dados/rotulos_teste.csv` e junta-o às previsões por `id_pedido` (`merge` com `validate="one_to_one"` e `assert` de 600 linhas). Calcula as métricas com `avaliar()` e a matriz de confusão [0, 1].
+- `In [33]`: tabela lado a lado, validação vs teste.
+
+**Números-chave.**
+- Reajuste: `n_iter_` = 268 (de 1 000), sem `ConvergenceWarning` nem outros avisos; 22 colunas depois da preparação.
+- Matriz do teste: TN 285, FP 168, FN 34, TP 113.
+
+| | Validação (só treino) | Teste (treino + validação) | Diferença |
+|---|---|---|---|
+| TN / FP / FN / TP | 310 / 143 / 40 / 107 | 285 / 168 / 34 / 113 | −25 / +25 / −6 / +6 |
+| accuracy | 0,6950 | 0,6633 | −0,0317 |
+| precision | 0,4280 | 0,4021 | −0,0259 |
+| recall | 0,7279 | 0,7687 | +0,0408 |
+| F1 | 0,5390 | 0,5280 | −0,0110 |
+| taxa de sinalização | 0,4167 | 0,4683 | +0,0517 |
+| custo médio | 0,5050 | 0,5067 | +0,0017 |
+
+**Interpretação.** No custo médio, que é o critério de seleção, o teste é ligeiramente pior: 304 contra 303 unidades de custo (4 × FN + FP), uma unidade em 600 pedidos. O F1, a precision e a accuracy também pioram. O recall melhora: falham 34 dos 147 urgentes, contra 40. Em contrapartida, sinalizam-se mais pedidos: 281 (46,8%) contra 250 (41,7%). Para a triagem, isto significa verificar cerca de 47% dos pedidos, dos quais cerca de 40% são urgentes, e deixar por sinalizar cerca de 23% dos urgentes.
+
+**Perguntas prováveis.**
+- *Porque reajustar em treino + validação?* Depois de fixada a decisão, a validação já não é precisa para escolher nada. Mais dados (2 400 em vez de 1 800) dão estimativas mais estáveis da mediana, da escala e dos pesos. É também o que o enunciado pede.
+- *Porque reaprender a imputação e a escala nessa união?* O modelo final deve ser coerente com os dados em que é treinado. Como o teste não entra no ajuste, não há fuga de informação.
+- *Porque calcular as previsões antes de ler os rótulos?* Para garantir que nada do teste influencia as previsões. O `merge` por `id_pedido` com `validate="one_to_one"` garante que cada previsão é comparada com o rótulo do mesmo pedido.
+- *Porque não escolher outro limiar agora?* Escolher o limiar com o teste usaria o teste para orientar uma decisão. A avaliação deixaria de ser independente, e o enunciado proíbe-o.
+- *Porque não calcular a regra curta ou a RF1 no teste?* O enunciado proíbe comparar modelos ou limiares no teste. Consequência: não se sabe se a vantagem do MLP1 sobre a regra curta se mantém no teste.
+- *O teste é melhor ou pior, e porquê?* Ligeiramente pior no custo (0,5067 contra 0,5050), no F1, na precision e na accuracy; melhor no recall. Há duas causas possíveis que não se conseguem separar: o teste é outra amostra de 600 pedidos, e o modelo é outro (treinado com 2 400 pedidos, com outros pesos; 268 iterações contra 274), pelo que o limiar 0,20 sinaliza uma proporção diferente.
+- *O número de iterações mudou. É um problema?* Não. Os dados são outros, por isso o otimizador converge noutro ponto. Não houve `ConvergenceWarning`.
+- *Porque é que a análise de erros não é feita no teste?* O enunciado pede-a na validação, com o modelo treinado só no treino, antes do novo ajuste.
+
+---
+
+## 11. Conceitos
 
 **Fuga de informação.** Informação que deveria ficar fora da aprendizagem influencia a solução. No trabalho, é evitada assim:
 - a mediana, as categorias e a escala são aprendidas só no treino, dentro do `Pipeline`;
@@ -323,9 +361,9 @@ Compensa prever 1 quando 4p ≥ 1 − p, ou seja, quando p ≥ 1/5 = 0,20. Em ge
 
 ---
 
-## 11. Cinco alterações justificadas
+## 12. Cinco alterações justificadas
 
-> Regra geral: depois de qualquer alteração, fazer **Restart & Run All**. Se uma alteração mudar a configuração escolhida, as secções 6.3, 7 e 8 mudam automaticamente, porque dependem de `ID_ESCOLHIDO` e `LIMIAR_ESCOLHIDO`. Uma configuração nova conta para o limite de 9, e a tabela markdown da 5.1 tem de ser atualizada à mão. Estas alterações **não** foram feitas no notebook; foi apenas verificado, numa cópia, que o código corre sem erros.
+> Regra geral: depois de qualquer alteração, fazer **Restart & Run All**. Se uma alteração mudar a configuração escolhida, as secções 6.3, 7, 8 e 9 mudam automaticamente, porque dependem de `ID_ESCOLHIDO` e `LIMIAR_ESCOLHIDO`. Na defesa, uma alteração serve para mostrar que se percebe o código; não muda a decisão do trabalho, que foi fixada antes do teste. Uma configuração nova conta para o limite de 9, e a tabela markdown da 5.1 tem de ser atualizada à mão. Estas alterações **não** foram feitas no notebook; foi apenas verificado, numa cópia, que o código corre sem erros.
 
 ### A1. Mudar a profundidade de uma árvore (secção 5.1, `In [17]`)
 
