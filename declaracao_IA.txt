@@ -62,7 +62,7 @@ Verificação:
   entre 0,65 (inclusive) e 0,80 (exclusive); nova execução num kernel limpo,
   com os resultados das secções 5 a 8 iguais aos anteriores.
 - A revisão do código e dos rascunhos pelo grupo ainda está por fazer.
-O conjunto de teste não foi avaliado.
+Nesta fase, o conjunto de teste não foi avaliado.
 
 Fase 4: avaliação final no teste (secção 9 do notebook).
 Finalidade e parte incorporada:
