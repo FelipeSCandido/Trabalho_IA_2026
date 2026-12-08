@@ -34,12 +34,12 @@
 | 4.3 Referências | `In [15]`, `In [16]` | `regra_curta`, `referencias` |
 | 5.1 Configurações | `In [17]` | `CONFIGURACOES`, `ORDEM_FAMILIA`, `criar_pipeline` |
 | 5.2 Treino a 0,50 | `In [18]` | `prob_urgente`, `classificar`, `modelos`, `prob_val`, `experiencias` |
-| 5.3 AD1 vs AD2 | `In [19]` | `comparacao`, `importancias_ad2` |
-| 6.1 `classes_` | `In [20]` | `verificacao_classes` |
-| 6.2 Limiares | `In [21]` a `In [23]` | `LIMIARES`, `resultados_limiares`, `resumo_custo`, `iguais_limiar` |
-| 6.3 Seleção | `In [24]` | `chave_desempate`, `escolhido`, `ID_ESCOLHIDO`, `LIMIAR_ESCOLHIDO` |
-| 7 Erros | `In [25]` a `In [27]` | `matriz`, `casos_erro`, `taxas_cat` |
-| 8 Decisão | `In [28]` | `DECISAO_FINAL` |
+| 5.3 AD1 vs AD2 | `In [19]`, `In [20]` | `comparacao`, `importancias_ad2`, `arvore_ad2`, `cortes` |
+| 6.1 `classes_` | `In [21]` | `verificacao_classes` |
+| 6.2 Limiares | `In [22]` a `In [24]` | `LIMIARES`, `resultados_limiares`, `resumo_custo`, `iguais_limiar` |
+| 6.3 Seleção | `In [25]` | `chave_desempate`, `escolhido`, `ID_ESCOLHIDO`, `LIMIAR_ESCOLHIDO` |
+| 7 Erros | `In [26]` a `In [28]` | `matriz`, `casos_erro`, `taxas_cat` |
+| 8 Decisão | `In [29]` | `DECISAO_FINAL` |
 
 ---
 
@@ -192,24 +192,24 @@ MLP1: `n_iter_` = 274; MLP2: `n_iter_` = 896 (de 1 000). Não houve nenhum `Conv
 - *Porque é que a 0,50 nenhum modelo bate a regra curta (0,582)?* A 0,50 os modelos sinalizam poucos pedidos e acumulam FN, que custam 4.
 - *Como se capturam os avisos?* Com `warnings.catch_warnings(record=True)` à volta do `fit`; os avisos vão para a coluna `avisos`.
 
-### 5.3 Experiência controlada AD1 vs AD2 (`In [19]`)
+### 5.3 Experiência controlada AD1 vs AD2 (`In [19]`, `In [20]`)
 
 **Alterámos** só o indicador de omissão. **Observámos** que as previsões e probabilidades são idênticas e que a importância dos 4 indicadores é 0. As entradas mais importantes são `interrupcao_total_sim` (0,345), `alternativa_disponivel_sim` (0,249) e `utilizadores_afetados` (0,226). **Concluímos** que o indicador não é adotado; o resultado vale apenas para esta árvore de profundidade 4.
 
 **Perguntas prováveis.**
 - *Porque é que a experiência é "controlada"?* Só muda um fator; tudo o resto (algoritmo, hiperparâmetros, semente, limiar, dados) é igual. A diferença só pode vir desse fator.
 - *Se o resultado foi nulo, a experiência foi inútil?* Não. Responde à questão 1 da síntese para este modelo, e o enunciado diz que uma experiência sem melhoria pode ser relevante.
-- *Porque é que a importância é exatamente 0?* A árvore escolhe em cada nó a divisão que mais reduz a impureza, e nunca escolheu um indicador.
+- *Porque é que a importância é exatamente 0?* Os indicadores não aparecem em nenhum corte. A célula `In [20]` verifica-o diretamente: nos 12 nós internos da AD2 (`tree_.feature >= 0`), nenhum índice corresponde a uma coluna `missingindicator`. Os cortes usam `utilizadores_afetados` (5), `sinal_seguranca` (3), `horas_desde_deteccao`, `idade_anos`, `interrupcao_total` e `alternativa_disponivel` (1 cada). A AD2 tem 13 folhas.
 
 ---
 
 ## 7. Secção 6 — Limiares e escolha da solução
 
-### 6.1 `classes_` (`In [20]`)
+### 6.1 `classes_` (`In [21]`)
 
 Para todos os modelos, `classes_ = [0, 1]` e a classe 1 está na posição 1, o que é confirmado com `assert`. A função `prob_urgente` não assume esta posição: procura-a com `list(modelo.classes_).index(1)`.
 
-### 6.2 Cinco limiares (`In [21]` a `In [23]`)
+### 6.2 Cinco limiares (`In [22]` a `In [24]`)
 
 Custo médio na validação:
 
@@ -223,7 +223,7 @@ Custo médio na validação:
 | MLP1 | **0,505** | 0,685 | 0,763 | 0,868 | 0,937 |
 | MLP2 | 0,710 | 0,727 | 0,737 | 0,775 | 0,853 |
 
-Há probabilidades exatamente iguais a um limiar: AD1/AD2 têm 12 a 0,80; AD3 tem 5 a 0,35, 3 a 0,50 e 12 a 0,80 (`In [23]`). Pela regra `>=`, ficam urgentes.
+Há probabilidades exatamente iguais a um limiar: AD1/AD2 têm 12 a 0,80; AD3 tem 5 a 0,35, 3 a 0,50 e 12 a 0,80 (`In [24]`). Pela regra `>=`, ficam urgentes.
 
 **Perguntas prováveis.**
 - *Porque não se volta a treinar para cada limiar?* O limiar só muda a regra de decisão aplicada às mesmas probabilidades; o modelo é o mesmo.
@@ -231,7 +231,7 @@ Há probabilidades exatamente iguais a um limiar: AD1/AD2 têm 12 a 0,80; AD3 te
 - *Porque é que a RF a 0,80 tem precision 0?* Não prevê nenhum urgente (0/0), e a precision fica 0 por convenção (`zero_division=0`).
 - *Porque é que AD1 a 0,65 e a 0,80 dão o mesmo resultado?* Nenhum pedido da validação cai numa folha com probabilidade ≥ 0,65 e < 0,80, por isso os mesmos pedidos ficam acima dos dois limiares.
 
-### 6.3 Seleção (`In [24]`)
+### 6.3 Seleção (`In [25]`)
 
 Critério: menor custo; depois maior F1; família (árvore < RF < MLP); ordem; |limiar − 0,50|; menor limiar. Usa valores sem arredondamento; só a distância ao 0,50 é arredondada a 2 casas (porque `0.8 - 0.5 = 0.30000000000000004`).
 
@@ -246,7 +246,7 @@ Critério: menor custo; depois maior F1; família (árvore < RF < MLP); ordem; |
 
 ## 8. Secção 7 — Análise de erros
 
-**O que foi feito.** Matriz de confusão do MLP1 a 0,20, com o modelo treinado só no treino (`In [25]`). Seleção dos 3 FN com menor probabilidade e dos 3 FP com maior probabilidade, com o critério escrito antes (`In [26]`). Tabela auxiliar com a taxa de urgência no treino por categoria (`In [27]`).
+**O que foi feito.** Matriz de confusão do MLP1 a 0,20, com o modelo treinado só no treino (`In [26]`). Seleção dos 3 FN com menor probabilidade e dos 3 FP com maior probabilidade, com o critério escrito antes (`In [27]`). Tabela auxiliar com a taxa de urgência no treino por categoria (`In [28]`).
 
 **Matriz [0, 1]:** TN 310, FP 143, FN 40, TP 107.
 
@@ -269,7 +269,7 @@ Critério: menor custo; depois maior F1; família (árvore < RF < MLP); ordem; |
 
 ## 9. Secção 8 — Decisão final
 
-MLP1; `hidden_layer_sizes=(8,), alpha=0.001, max_iter=1000`; os 10 atributos; numéricos com mediana + `StandardScaler`, categóricos com `em_falta` + one-hot; semente 42; limiar 0,20. Na validação: custo 0,5050 e F1 0,5390 (`In [28]`).
+MLP1; `hidden_layer_sizes=(8,), alpha=0.001, max_iter=1000`; os 10 atributos; numéricos com mediana + `StandardScaler`, categóricos com `em_falta` + one-hot; semente 42; limiar 0,20. Na validação: custo 0,5050 e F1 0,5390 (`In [29]`).
 
 **O que falta (passo seguinte).** Criar uma nova instância desta configuração, ajustá-la de raiz em treino + validação (mediana, categorias e escala reaprendidas nessa união), aplicá-la ao teste com o limiar 0,20 fixo e só depois comparar com os rótulos.
 
@@ -339,7 +339,7 @@ por:
 ```
 **Efeito esperado.** Com menos níveis há menos folhas, por isso o F1 de treino deve descer e o ΔF1 (hoje 0,172) deve diminuir, com menos sobreajustamento. Na validação o efeito é incerto. A ordem mantém-se (6 > 4). A escolha final só muda se a nova AD3 tiver custo menor que 0,505 em algum limiar.
 
-### A2. Mudar o limiar do modelo escolhido (nova célula depois de `In [22]`)
+### A2. Mudar o limiar do modelo escolhido (nova célula depois de `In [23]`)
 
 ```python
 prev_035 = classificar(prob_val["MLP1"], 0.35)
