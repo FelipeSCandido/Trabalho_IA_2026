@@ -118,3 +118,18 @@ Verificação (com o Claude Code):
   a pasta figuras/ foi criada com as cinco figuras (iguais, byte a byte, às do
   repositório) e, sem o ficheiro de rótulos, a verificação da secção 2 deu o
   erro previsto. A pasta temporária foi apagada no fim.
+
+Fase 6: relatório (pasta relatorio/).
+Finalidade e parte incorporada:
+- Claude Code: redigiu o primeiro rascunho completo do relatório
+  (relatorio/relatorio.md) a partir do notebook, com base nos textos já escritos
+  no notebook, e escreveu o script de conversão (relatorio/gerar_relatorio.py),
+  que gera o .docx com o pandoc e o PDF com o Microsoft Word. As contribuições
+  individuais e as outras fontes consultadas ficaram por preencher pelo grupo.
+Verificação (com o Claude Code):
+- Cada número do relatório foi procurado nas saídas e nos textos do notebook, e
+  as seis tabelas foram comparadas célula a célula com os valores calculados
+  pelo notebook, sem discrepâncias.
+- O corpo do relatório tem 8 páginas no PDF, sem contar a capa nem as
+  referências.
+- A revisão do relatório pelo grupo ainda está por fazer.
