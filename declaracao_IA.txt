@@ -119,17 +119,49 @@ Verificação (com o Claude Code):
   repositório) e, sem o ficheiro de rótulos, a verificação da secção 2 deu o
   erro previsto. A pasta temporária foi apagada no fim.
 
+Orientação das fases 3 a 6:
+- Claude (chat, claude.ai): escreveu as instruções de cada passo dadas ao Claude
+  Code, reviu os relatórios e os resultados que o Claude Code devolveu em cada
+  passo e reviu o primeiro rascunho do relatório, apontando o excesso de
+  páginas, a incoerência sobre a truncagem de utilizadores_afetados (= 240), a
+  questão da cauda longa de utilizadores_afetados por fechar e a formatação da
+  Tabela 2 (palavras partidas a meio).
+
 Fase 6: relatório (pasta relatorio/).
+Ferramentas instaladas para esta fase, num ambiente separado do do notebook
+(.venv-relatorio, que não vai no ZIP): pandoc 3.14 (conversão do Markdown para
+.docx), python-docx 1.2.0 (estilos e tabelas do .docx), docx2pdf 0.1.8 (PDF
+através do Microsoft Word) e pypdf 7.3.1 (leitura do PDF para contar páginas).
+Nas correções do passo 6b usou-se também o PyMuPDF 2.2, já presente nesse
+ambiente, só para medir as secções e ver as páginas do PDF.
 Finalidade e parte incorporada:
 - Claude Code: redigiu o primeiro rascunho completo do relatório
   (relatorio/relatorio.md) a partir do notebook, com base nos textos já escritos
   no notebook, e escreveu o script de conversão (relatorio/gerar_relatorio.py),
   que gera o .docx com o pandoc e o PDF com o Microsoft Word. As contribuições
   individuais e as outras fontes consultadas ficaram por preencher pelo grupo.
+- Claude Code (correções depois da revisão do Claude, chat): retirou a tabela da
+  matriz de confusão da validação (repetia a tabela validação vs teste) e
+  renumerou as tabelas; reduziu a síntese da fase 1, as figuras (para 60% da
+  largura) e repetições do texto; fechou a questão da cauda longa na secção 3;
+  acrescentou às limitações os 3 pedidos com utilizadores_afetados = 240 (o
+  notebook regista-os, na secção 3.3, como limitação a mencionar no relatório) e
+  as alternativas de escala não testadas; acertou as larguras das colunas da
+  Tabela 2; no script, impediu que as tabelas se partam entre páginas e que os
+  URLs das referências quebrem a linha no hífen de "scikit-learn" (só o texto
+  visível muda; o destino das ligações fica igual).
 Verificação (com o Claude Code):
 - Cada número do relatório foi procurado nas saídas e nos textos do notebook, e
-  as seis tabelas foram comparadas célula a célula com os valores calculados
-  pelo notebook, sem discrepâncias.
-- O corpo do relatório tem 8 páginas no PDF, sem contar a capa nem as
-  referências.
+  as tabelas foram comparadas célula a célula com os valores calculados pelo
+  notebook, sem discrepâncias. Depois das correções, a verificação foi repetida
+  com um script que procura cada número do corpo no notebook: os únicos sem
+  correspondência literal são arredondamentos a 3 casas de valores impressos
+  com 4 casas (por exemplo, 0,4683 -> 0,468).
+- Primeiro rascunho: corpo com cerca de 7,8 páginas no PDF (8 páginas
+  ocupadas), sem contar a capa nem as referências. Depois das correções: 7,4
+  páginas; numa cópia de teste, com as contribuições individuais preenchidas
+  com 3 linhas por elemento, 7,5 páginas.
+- Verificação no PDF de que nenhuma palavra das tabelas fica partida e de que os
+  nove URLs das referências (visíveis e ligações) são iguais aos do Markdown.
+- O notebook, os dados e os resultados não foram alterados nesta fase.
 - A revisão do relatório pelo grupo ainda está por fazer.
