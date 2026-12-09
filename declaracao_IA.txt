@@ -2,16 +2,14 @@ Declaração de utilização de IA (registo corrente)
 
 Ferramentas: Claude (chat, claude.ai) e Claude Code, ambas da Anthropic.
 
-Fase 1: limpeza e visualização: o Claude Code (Anthropic) avaliou e propôs leves
-alterações para parte do código da auditoria, da experiência de imputação, e a
-primeira versão das interpretações. O grupo aceitou esta base, reviu cada
-célula, verificou as contagens e percentagens contra a saída do notebook,
-inspecionou as figuras e escreveu os textos.
-
-Fase 2: preparação e referências: o Claude Code (Anthropic) auxiliou o código da
-Pipeline e das métricas, e propôs a regra curta. A regra foi definida com base
-nas taxas de urgência do treino, antes de avaliar a validação. O grupo verificou
-as métricas com o exemplo do Anexo A e executou o notebook do início ao fim.
+Fases 1 e 2 (limpeza, visualização, preparação e referências): usámos o Claude
+Code (Anthropic) para auxiliar o código da auditoria, da experiência de
+imputação, da Pipeline e das métricas, a redação das interpretações e a
+proposta da regra curta. O grupo reviu e editou cada célula e cada texto,
+verificou as contagens e percentagens contra as saídas do notebook, verificou
+as métricas com o exemplo do Anexo A e executou o notebook do início ao fim. A
+regra curta foi definida com base nas taxas de urgência do treino, antes de
+avaliar a validação.
 
 Fase 3: modelos, limiares e decisão (secções 5 a 8 do notebook).
 Finalidade e parte incorporada:
@@ -150,6 +148,19 @@ Finalidade e parte incorporada:
   Tabela 2; no script, impediu que as tabelas se partam entre páginas e que os
   URLs das referências quebrem a linha no hífen de "scikit-learn" (só o texto
   visível muda; o destino das ligações fica igual).
+- Claude Code (passo 6c): na declaração, reescreveu o parágrafo das fases 1 e 2;
+  no relatório, repôs na secção 3 que a semente (42) não foi escolhida pelos
+  resultados e encurtou algumas frases para compensar as figuras maiores.
+- Claude Code (passo 6c, exceção autorizada pelo grupo, só de aspeto): nas duas
+  células do notebook que geram a Figura 1 (omissões) e a Figura 5 (urgentes
+  por equipamento), aumentou o tamanho da letra (rótulos 11,5 pt, eixos 12 pt,
+  título 12,5 pt), reduziu o figsize (6 x 3,9 e 6 x 3,7 polegadas), partiu os
+  títulos e os nomes dos eixos y em duas linhas, inclinou mais os nomes dos
+  atributos na Figura 1 e, na Figura 5, subiu o limite do eixo y (1,5 x o
+  máximo, em vez de 1,35 x) para a legenda não tapar o rótulo do elétrico. Os
+  dados, os cálculos, as cores, a ordem das barras e o que cada figura mostra
+  não mudaram. No relatório, a 60% da largura, a letra mais pequena destas
+  figuras fica com cerca de 7,2 pt.
 Verificação (com o Claude Code):
 - Cada número do relatório foi procurado nas saídas e nos textos do notebook, e
   as tabelas foram comparadas célula a célula com os valores calculados pelo
@@ -163,5 +174,16 @@ Verificação (com o Claude Code):
   com 3 linhas por elemento, 7,5 páginas.
 - Verificação no PDF de que nenhuma palavra das tabelas fica partida e de que os
   nove URLs das referências (visíveis e ligações) são iguais aos do Markdown.
-- O notebook, os dados e os resultados não foram alterados nesta fase.
+- Passo 6c: o notebook alterado foi executado do início ao fim num kernel
+  limpo e comparado, célula a célula, com a versão anterior. Todas as saídas de
+  texto e tabelas das secções 1 a 9 ficaram idênticas. Só mudaram as imagens
+  das duas células alteradas e a descrição automática da figura que o
+  matplotlib imprime (por exemplo, "<Figure size 900x450 with 1 Axes>" passou a
+  "<Figure size 600x390 with 1 Axes>"), que depende do figsize. Na pasta
+  figuras/, só mudaram fig1_omissoes.png e fig5_urgentes_por_equipamento.png;
+  as outras três figuras ficaram iguais byte a byte. Depois, a verificação dos
+  números do relatório foi repetida, sem discrepâncias, e o corpo ficou com 7,5
+  páginas (7,48), com as contribuições individuais ainda por preencher.
+- Fora desta exceção, o notebook, os dados e os resultados não foram alterados
+  nesta fase.
 - A revisão do relatório pelo grupo ainda está por fazer.
