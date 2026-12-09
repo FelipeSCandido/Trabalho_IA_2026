@@ -61,13 +61,13 @@ A Figura 2 mostra que a proporção global de urgentes no treino é 24,6% (442 e
 
 # Protocolo e preparação dos dados
 
-**Divisão dos dados.** Mantivemos a divisão fornecida. O treino serviu para a exploração e para aprender todas as transformações e os modelos; a validação, para comparar configurações e limiares; o teste ficou reservado para uma única avaliação, depois de registada a decisão final (secção 7), e nunca orientou nenhuma escolha. A semente aleatória foi fixada em 42 antes de qualquer experiência.
+**Divisão dos dados.** Mantivemos a divisão fornecida. O treino serviu para a exploração e para aprender todas as transformações e os modelos; a validação, para comparar configurações e limiares; o teste ficou reservado para uma única avaliação, depois de registada a decisão final (secção 7), e nunca orientou nenhuma escolha. A semente aleatória (42) foi fixada antes de qualquer experiência e não foi escolhida pelos resultados.
 
 **Fuga de informação.** Há fuga de informação quando dados que deveriam ficar fora da aprendizagem influenciam a solução; por exemplo, calcular a mediana com os três ficheiros juntos. Para a evitar, a preparação e o classificador estão encadeados num `Pipeline`, e um `ColumnTransformer` aplica operações diferentes às colunas numéricas e às categóricas. Cada configuração usa um `Pipeline` novo, ajustado (`fit`) só com o treino; na validação apenas se aplicam (`transform`) a mediana, as categorias e a escala aprendidas no treino.
 
-**Atributos numéricos.** As omissões são preenchidas com a mediana do treino, que é robusta à cauda longa observada na secção 2. As árvores e a Random Forest dividem cada atributo por limiares e não dependem da escala. Só o MLP leva também `StandardScaler` (média 0 e desvio-padrão 1, com parâmetros do treino): calcula somas ponderadas e é treinado por gradiente, por isso atributos com amplitudes muito diferentes (`utilizadores_afetados` até 240, `reincidencias_30d` até 5) desequilibram o treino e a penalização `alpha`. Foi esta a resposta à questão da cauda longa: o `StandardScaler` iguala as escalas, mas não encurta a cauda, e não se testaram transformações (como a logarítmica) nem escalas robustas.
+**Atributos numéricos.** As omissões são preenchidas com a mediana do treino, que é robusta à cauda longa observada na secção 2. As árvores e a Random Forest dividem cada atributo por limiares e não dependem da escala. Só o MLP leva também `StandardScaler` (com parâmetros do treino): é treinado por gradiente, e atributos com amplitudes muito diferentes (`utilizadores_afetados` até 240, `reincidencias_30d` até 5) desequilibram o treino e a penalização `alpha`. Foi esta a resposta à questão da cauda longa: o `StandardScaler` iguala as escalas, mas não encurta a cauda, e não se testaram transformações (como a logarítmica) nem escalas robustas.
 
-**Atributos categóricos.** Só `alternativa_disponivel` tem omissões. Essas omissões passam a uma categoria explícita `em_falta`, porque uma célula vazia não significa `nao` nem `sim`, e a moda (`sim`, 934 dos 1 727 valores observados) não é muito mais frequente do que `nao` (793). A codificação é one-hot, porque as categorias não têm ordem natural, com `handle_unknown="ignore"`: uma categoria nunca vista no treino é codificada como zeros, em vez de dar erro. Depois da preparação ficam 22 colunas.
+**Atributos categóricos.** Só `alternativa_disponivel` tem omissões. Essas omissões passam a uma categoria explícita `em_falta`, porque uma célula vazia não significa `nao` nem `sim`. A codificação é one-hot, porque as categorias não têm ordem natural, com `handle_unknown="ignore"`: uma categoria nunca vista no treino é codificada como zeros, em vez de dar erro. Depois da preparação ficam 22 colunas.
 
 **Métricas.** A classe positiva é `urgente = 1`. Calculam-se a matriz de confusão (ordem de classes [0, 1]), a accuracy, a precision, o recall e o F1 (com `zero_division=0`, assinalando os casos em que essa convenção se aplica), a taxa de sinalização (pedidos previstos como urgentes / total), que mede a carga de trabalho, e o custo médio. Estas duas últimas foram implementadas no notebook e verificadas com o exemplo do Anexo A do enunciado.
 
@@ -137,17 +137,16 @@ Table: Tabela 3 – Custo médio na validação por configuração e limiar (mí
 **O que a Tabela 3 mostra.**
 
 - Ao baixar o limiar, a taxa de sinalização e o recall nunca descem, em todas as configurações (verificado com `assert`).
-- Todas as configurações têm o custo mínimo a 0,20.
 - A RF1 e a RF2 não sinalizam nenhum pedido a 0,80. A precision fica 0/0 e aparece como 0 por convenção; o custo é 0,980, igual ao da referência maioritária.
 - Nas árvores há poucas probabilidades distintas (a AD2 tem 13 folhas). Por isso a AD1 e a AD2 têm o mesmo resultado a 0,65 e a 0,80.
 
 **Seleção.** Escolheu-se o par configuração × limiar com menor custo médio, com os valores sem arredondamento. Em caso de empate, a ordem fixada era: maior F1; família (árvore, depois Random Forest, depois MLP); ordem da configuração; limiar mais próximo de 0,50; menor limiar. O par escolhido é o **MLP1 com limiar 0,20**, com custo médio de 0,505 e F1 de 0,539. Só 1 dos 35 pares tem esse custo, por isso não foi preciso desempatar. Em unidades de custo (4 × FN + FP), o MLP1 a 0,20 soma 4 × 40 + 143 = 303, a RF1 a 0,20 soma 340 e a regra curta 349.
 
-**Porquê 0,20.** O mínimo a 0,20 em todas as configurações é coerente com o limiar teórico para estes custos. Se p é a probabilidade de urgência, prever «não urgente» tem custo esperado 4p e prever «urgente» tem custo esperado 1 × (1 − p); compensa sinalizar quando 4p ≥ 1 − p, isto é, quando p ≥ 1/(1 + 4) = 0,20. O argumento pressupõe probabilidades bem calibradas, o que não foi verificado. Como 0,20 é o extremo inferior da grelha do enunciado, o ótimo pode estar abaixo.
+**Porquê 0,20.** O mínimo a 0,20 em todas as configurações é coerente com o limiar teórico para estes custos. Se p é a probabilidade de urgência, prever «não urgente» tem custo esperado 4p e prever «urgente» tem custo esperado 1 × (1 − p); compensa sinalizar quando 4p ≥ 1 − p, isto é, quando p ≥ 1/(1 + 4) = 0,20. O argumento pressupõe probabilidades bem calibradas, o que não foi verificado (secção 8).
 
 # Análise de erros
 
-A análise usa o MLP1 treinado só no treino e o limiar 0,20; depois do novo ajuste em treino + validação, estes pedidos deixariam de ser uma avaliação independente. A matriz de confusão na validação é TN = 310, FP = 143, FN = 40 e TP = 107 (coluna «Validação» da Tabela 5): o modelo deteta 107 dos 147 urgentes (recall 0,728) e sinaliza 250 pedidos (41,7%), dos quais 143 são FP.
+A análise usa o MLP1 treinado só no treino e o limiar 0,20; depois do novo ajuste em treino + validação, estes pedidos deixariam de ser uma avaliação independente. A matriz de confusão na validação é TN = 310, FP = 143, FN = 40 e TP = 107 (coluna «Validação» da Tabela 5): o modelo deteta 107 dos 147 urgentes (recall 0,728) e sinaliza 250 pedidos (41,7%).
 
 Antes de ver os casos definimos o critério de escolha: os 3 FN com menor probabilidade e os 3 FP com maior probabilidade, ou seja, os erros mais afastados do limiar (Tabela 4).
 
@@ -166,13 +165,13 @@ Table: Tabela 4 – Três FN e três FP da validação (MLP1, limiar 0,20). Inte
 
 **Hipótese (não conclusão).** A apreciação técnica que define `urgente` é posterior ao registo e pode depender de informação que não está nos dez atributos. O enunciado também indica que os dados têm incerteza. Seis casos não permitem concluir que um atributo causou o erro.
 
-**Consequências.** Um FN é um pedido urgente sem intervenção no próprio dia (custo 4). Um FP é uma deslocação desnecessária da equipa (custo 1).
+**Consequências.** Um FN deixa um pedido urgente sem intervenção no próprio dia (custo 4); um FP desloca a equipa sem necessidade (custo 1).
 
 # Resultados no teste
 
-Com a decisão registada, criou-se uma nova instância do MLP1 e ajustou-se de raiz em treino + validação (2 400 pedidos). A imputação, a codificação e a escala foram reaprendidas nessa união; os atributos, os hiperparâmetros, a semente e o limiar de 0,20 mantiveram-se. O ajuste terminou ao fim de 268 iterações, sem avisos. As previsões do teste foram calculadas antes de ler os rótulos. Os rótulos foram depois juntos às previsões por `id_pedido`, com verificação das 600 correspondências.
+Com a decisão registada, uma nova instância do MLP1 foi ajustada de raiz em treino + validação (2 400 pedidos), com a imputação, a codificação e a escala reaprendidas e os mesmos atributos, hiperparâmetros, semente e limiar (268 iterações, sem avisos). As previsões do teste foram calculadas antes de ler os rótulos, que depois foram juntos por `id_pedido` (600 correspondências verificadas).
 
-Table: Tabela 5 – Validação (modelo treinado só no treino) vs teste (modelo reajustado em treino + validação); MLP1, limiar 0,20.
+Table: Tabela 5 – MLP1, limiar 0,20: validação (modelo treinado só no treino) vs teste (reajustado em treino + validação).
 
 | Métrica | Validação | Teste | Diferença |
 |------------------------|--------------------:|--------------------:|------------------:|
@@ -214,7 +213,7 @@ As diferenças combinam a mudança de amostra e o novo ajuste, que não se conse
 
 Usámos o Claude (chat, claude.ai) e o Claude Code, ambos da Anthropic; a declaração completa está em `declaracao_IA.txt`.
 
-- **Fases 1 e 2 (limpeza, visualização, preparação e referências):** o Claude Code propôs alterações a parte do código da auditoria e da experiência de imputação e a primeira versão das interpretações; auxiliou o código da Pipeline e das métricas e propôs a regra curta. O grupo reviu as células, verificou contagens e percentagens contra o notebook, escreveu os textos, verificou as métricas com o Anexo A e executou o notebook do início ao fim.
+- **Fases 1 e 2 (limpeza, visualização, preparação e referências):** usámos o Claude Code para auxiliar o código da auditoria, da experiência de imputação, da Pipeline e das métricas, a redação das interpretações e a proposta da regra curta. O grupo reviu e editou cada célula e cada texto, verificou as contagens e percentagens contra as saídas do notebook, verificou as métricas com o exemplo do Anexo A e executou o notebook do início ao fim. A regra curta foi definida com base nas taxas de urgência do treino, antes de avaliar a validação.
 - **Fase 3 (modelos, limiares e decisão):** o Claude (chat) desenhou as sete configurações, a ordem de preferência e o critério de desempate e executou uma primeira versão. O Claude Code reimplementou-a de forma independente no notebook, corrigiu incoerências de texto e redigiu rascunhos das interpretações. A coincidência dos resultados das duas implementações foi verificada pelo Claude (chat); houve verificações com `assert` e execuções completas num kernel limpo.
 - **Fase 4 (avaliação no teste):** o Claude Code escreveu o código da secção 9 e o rascunho da comparação; os rótulos foram disponibilizados pela equipa docente. Verificação: os rótulos só foram verificados estruturalmente antes de serem usados, duas execuções deram métricas de teste idênticas e nada foi alterado depois de ver o teste.
 - **Fase 5 (reprodutibilidade):** o Claude Code escreveu o README.txt e o requirements.txt; o notebook foi executado num ambiente novo, numa pasta separada, com resultados idênticos.
