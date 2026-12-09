@@ -130,18 +130,30 @@ def criar_reference_docx(pandoc):
     doc.save(REFERENCIA)
 
 
-def ajustar_tabelas():
-    """Letra das tabelas a 9,5 pt e cabeçalho a negrito (o corpo de texto fica a 11 pt)."""
+def ajustar_docx():
+    """Letra das tabelas a 9,5 pt e cabeçalho a negrito (o corpo de texto fica a 11 pt).
+
+    Nos URLs, só no texto visível (o destino da ligação não muda): o hífen passa a hífen
+    não separável (U+2011) e depois de cada "/" entra um espaço de largura zero (U+200B),
+    para que o Word quebre a linha numa barra e nunca em "scikit-learn".
+    """
     doc = Document(DOCX)
     for tabela in doc.tables:
         for i, linha in enumerate(tabela.rows):
             for celula in linha.cells:
                 for paragrafo in celula.paragraphs:
                     paragrafo.paragraph_format.space_after = Pt(0)
+                    # a tabela não se parte entre páginas
+                    paragrafo.paragraph_format.keep_with_next = i < len(tabela.rows) - 1
                     for run in paragrafo.runs:
                         run.font.size = TAMANHO_TABELA
                         if i == 0:
                             run.font.bold = True
+    for ligacao in doc.element.body.iter(qn("w:hyperlink")):
+        for t in ligacao.iter(qn("w:t")):
+            if t.text and "://" in t.text:
+                protocolo, resto = t.text.split("://", 1)
+                t.text = protocolo + "://" + resto.replace("-", "‑").replace("/", "/​")
     doc.save(DOCX)
 
 
@@ -161,7 +173,7 @@ def main():
     criar_reference_docx(pandoc)
     subprocess.run([pandoc, MD.name, "-o", DOCX.name, "--reference-doc", REFERENCIA.name,
                     "--number-sections", "--resource-path", "."], cwd=PASTA, check=True)
-    ajustar_tabelas()
+    ajustar_docx()
     from docx2pdf import convert
     convert(str(DOCX), str(PDF))
     print("Gerados:", DOCX.name, "e", PDF.name)
