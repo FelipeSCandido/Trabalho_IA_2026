@@ -5,7 +5,7 @@ author:
   - Felipe Candido nº54698
   - Kevin Bermudez nº53364
   - Pedro Rego nº55221
-date: "8 de dezembro de 2026"
+date: "11 de dezembro de 2026"
 lang: pt-PT
 ---
 
@@ -203,11 +203,11 @@ As diferenças combinam a mudança de amostra e o novo ajuste, que não se conse
 
 # Contribuições individuais
 
-**Felipe Candido (nº54698):** [A PREENCHER PELO PRÓPRIO: duas contribuições concretas e uma parte que reviu ou verificou]
+**Felipe Candido (nº54698):** (1) Leitura e verificação estrutural dos ficheiros, auditoria, registo das decisões de limpeza e experiência de imputação (fase 1). (2) As cinco figuras obrigatórias, as suas interpretações e a síntese da fase 1. Reviu a preparação dos dados da fase 2 quanto a fuga de informação e executou o notebook completo no próprio computador.
 
-**Kevin Bermudez (nº53364):** [A PREENCHER PELO PRÓPRIO: duas contribuições concretas e uma parte que reviu ou verificou]
+**Kevin Bermudez (nº53364):** (1) Preparação dos dados com Pipeline e ColumnTransformer: imputação, escala e one-hot (fase 2). (2) Métricas (custo médio e taxa de sinalização, verificadas com o Anexo A) e as três referências simples, incluindo a regra curta. Reviu a auditoria e as decisões de limpeza da fase 1, conferindo as contagens com as saídas do notebook.
 
-**Pedro Rego (nº55221):** [A PREENCHER PELO PRÓPRIO: duas contribuições concretas e uma parte que reviu ou verificou]
+**Pedro Rego (nº55221):** (1) Fase 3: configurações, comparação de limiares, seleção e análise de erros, com o apoio do Claude e do Claude Code (ver secção 10). (2) Fase 4 (avaliação no teste) e coordenação da limpeza final, do README e do relatório. Reviu as interpretações das secções 5 a 9 do notebook.
 
 # Declaração de utilização de IA
 
@@ -218,7 +218,7 @@ Usámos o Claude (chat, claude.ai) e o Claude Code, ambos da Anthropic; a declar
 - **Fase 4 (avaliação no teste):** o Claude Code escreveu o código da secção 9 e o rascunho da comparação; os rótulos foram disponibilizados pela equipa docente. Verificação: os rótulos só foram verificados estruturalmente antes de serem usados, duas execuções deram métricas de teste idênticas e nada foi alterado depois de ver o teste.
 - **Fase 5 (reprodutibilidade):** o Claude Code escreveu o README.txt e o requirements.txt; o notebook foi executado num ambiente novo, numa pasta separada, com resultados idênticos.
 - **Orientação das fases 3 a 6:** o Claude (chat) escreveu as instruções de cada passo dadas ao Claude Code, reviu os relatórios e os resultados do Claude Code e reviu o primeiro rascunho deste relatório, apontando o excesso de páginas, uma incoerência sobre a truncagem de `utilizadores_afetados`, a questão da cauda longa por fechar e a formatação da Tabela 2.
-- **Fase 6 (relatório):** foi redigido pelo Claude Code a partir do notebook e corrigido pelo Claude Code depois dessa revisão; no notebook, alterou-se só o aspeto das Figuras 1 e 5 (tamanho da letra e dimensões), sem mudar dados nem resultados; cada número foi conferido com as saídas do notebook. A revisão pelo grupo ainda está por fazer, incluindo a das interpretações que no notebook estão marcadas como rascunho e das partes deste relatório que delas derivam.
+- **Fase 6 (relatório):** foi redigido pelo Claude Code a partir do notebook e corrigido por ele depois dessa revisão, e cada número foi conferido com as saídas do notebook. No notebook, alterou-se só o aspeto das Figuras 1 e 5 (tamanho da letra e dimensões), sem mudar dados nem resultados. Revisão pelo grupo: Pedro Rego reviu e aprovou as interpretações das secções 5 a 9; Felipe Candido reviu a preparação da fase 2 e executou o notebook no próprio computador; Kevin Bermudez reviu a auditoria e a limpeza da fase 1.
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
@@ -236,5 +236,3 @@ Usámos o Claude (chat, claude.ai) e o Claude Code, ambos da Anthropic; a declar
 8. scikit-learn — `RandomForestClassifier`. <https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html>
 9. scikit-learn — `MLPClassifier`. <https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html>
 10. scikit-learn — Metrics and scoring: quantifying the quality of predictions (matriz de confusão, accuracy, precision, recall e F1). <https://scikit-learn.org/stable/modules/model_evaluation.html>
-
-[CONFIRMAR PELO GRUPO: outras fontes consultadas]

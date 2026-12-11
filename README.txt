@@ -28,6 +28,7 @@ instaladas automaticamente pelo pip.
 ----------------------------
 
   projeto_triagem.ipynb     notebook com todo o trabalho (secções 1 a 9)
+  Relatorio_Triagem_Grupo.pdf  relatório do trabalho
   README.txt                este ficheiro
   requirements.txt          bibliotecas e versões
   declaracao_IA.txt         declaração de utilização de IA

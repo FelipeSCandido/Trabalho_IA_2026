@@ -28,16 +28,16 @@ Finalidade e parte incorporada:
   alternativa_disponivel, referências às secções seguintes e justificação da
   imputação dos categóricos), acrescentou na secção 6.2 a contagem das
   probabilidades iguais a um limiar e redigiu rascunhos das interpretações das
-  secções 5.2, 5.3, 6.3 e 7. Os rascunhos estão marcados como tal e ainda têm de
-  ser revistos pelo grupo.
+  secções 5.2, 5.3, 6.3 e 7. Os rascunhos ficaram marcados como tal até à
+  revisão pelo grupo (Passo 7).
 - Claude Code: preparou um guia de estudo para a defesa (defesa/GUIA_DEFESA.md),
   que não faz parte da entrega.
 - Claude Code (fecho da decisão antes do teste): acrescentou na secção 5.3 uma
   célula que verifica na estrutura da AD2 (tree_.feature dos nós internos) se
   algum indicador de omissão foi usado num corte, e reescreveu a frase da
   conclusão de acordo com essa verificação; redigiu rascunhos da interpretação
-  da secção 6.2 e da justificação da decisão na secção 8, ainda por rever pelo
-  grupo; atualizou a numeração das células no guia de estudo.
+  da secção 6.2 e da justificação da decisão na secção 8, revistos pelo grupo
+  no Passo 7; atualizou a numeração das células no guia de estudo.
 Verificação:
 - Os resultados das duas implementações coincidiram: MLP1 com limiar 0,20,
   custo médio 0,5050 na validação, matriz de confusão 310 / 143 / 40 / 107
@@ -58,7 +58,7 @@ Verificação:
   0,20 e de que nenhum pedido da validação tem, na AD1 e na AD2, probabilidade
   entre 0,65 (inclusive) e 0,80 (exclusive); nova execução num kernel limpo,
   com os resultados das secções 5 a 8 iguais aos anteriores.
-- A revisão do código e dos rascunhos pelo grupo ainda está por fazer.
+- Revisão do código e dos rascunhos pelo grupo: ver Passo 7.
 Nesta fase, o conjunto de teste não foi avaliado.
 
 Fase 4: avaliação final no teste (secção 9 do notebook).
@@ -69,7 +69,7 @@ Finalidade e parte incorporada:
   treino + validação, previsões no teste antes de ler os rótulos, junção com
   dados/rotulos_teste.csv por id_pedido, métricas obrigatórias, matriz de
   confusão e tabela validação vs teste) e o rascunho do texto "Diferenças entre
-  validação e teste", que ainda tem de ser revisto pelo grupo. Acrescentou a
+  validação e teste", revisto pelo grupo no Passo 7. Acrescentou a
   secção 9 ao guia de estudo para a defesa.
 Verificação (com o Claude Code):
 - Antes de usar o teste: confirmação de que o passo anterior estava registado
@@ -88,7 +88,7 @@ Verificação (com o Claude Code):
 - Depois de ver o resultado do teste não foi alterada a configuração, os
   atributos, a preparação, a semente nem o limiar; só foi escrito o rascunho
   do texto de comparação.
-- A revisão do código e do rascunho pelo grupo ainda está por fazer.
+- Revisão do código e do rascunho pelo grupo: ver Passo 7.
 
 Fase 5: limpeza final e reprodutibilidade (sem alterar a decisão nem os
 resultados das secções 5 a 9).
@@ -198,4 +198,43 @@ Verificação (com o Claude Code):
   do enunciado: 6 a 8 páginas).
 - Fora desta exceção, o notebook, os dados e os resultados não foram alterados
   nesta fase.
-- A revisão do relatório pelo grupo ainda está por fazer.
+- Revisão pelo grupo: ver Passo 7.
+
+Passo 7: fecho e entrega (sem alterar nenhum número do notebook).
+Revisão pelo grupo:
+- Pedro Rego reviu e aprovou as interpretações das secções 5 a 9; Felipe
+  Candido reviu a preparação da fase 2 e executou o notebook no próprio
+  computador; Kevin Bermudez reviu a auditoria e a limpeza da fase 1. O grupo
+  aprovou sem alterações as sete interpretações do notebook que estavam
+  marcadas como rascunho.
+Finalidade e parte incorporada (Claude Code):
+- No notebook, retirou as sete marcas de rascunho (só essa linha de cada
+  célula de texto; o código e as saídas não mudaram).
+- No relatório: inseriu as contribuições individuais com o texto dado pelo
+  grupo, sem alterar o conteúdo; retirou o marcador das outras fontes (o grupo
+  não consultou outras fontes); na secção 10, partiu em duas a frase da fase 6
+  e registou a revisão pelo grupo; mudou a data da capa para 11 de dezembro de
+  2026; gerou de novo o .docx e o PDF.
+- No README.txt, acrescentou Relatorio_Triagem_Grupo.pdf à organização dos
+  ficheiros; nesta declaração, atualizou as referências à revisão pelo grupo.
+- Criou o ZIP de entrega (G14.zip), fora do repositório, só com o notebook
+  executado, o PDF do relatório, README.txt, requirements.txt,
+  declaracao_IA.txt e dados/ com os quatro CSV.
+Verificação (com o Claude Code):
+- O notebook alterado foi comparado com a versão anterior: o código, as saídas
+  e a numeração das execuções de todas as células são idênticos.
+- Procura, no notebook, no relatório (.md e PDF) e nos .txt, das quatro marcas
+  deixadas nos passos anteriores: zero ocorrências.
+- Corpo do relatório, medido no PDF: 7,63 páginas (limite: 8). Os números das
+  secções 1 a 8 do relatório são os mesmos da versão anterior e foram de novo
+  procurados no notebook, sem discrepâncias.
+- Teste do ZIP: extração para uma pasta nova, ambiente virtual novo com Python
+  3.12.10 a partir do requirements.txt (com o nbclient e o nbformat instalados
+  à parte, só para executar sem interface) e execução do notebook do início ao
+  fim, sem erros. As saídas das 18 células de código das secções 5 a 9 foram
+  idênticas às do repositório; nas secções 1 a 4 só mudou o caminho absoluto
+  impresso na verificação dos ficheiros de dados, e as cinco figuras criadas
+  foram iguais, byte a byte, às do repositório. A pasta de teste foi apagada no
+  fim. O teste usou uma primeira versão do ZIP; depois, só este registo foi
+  acrescentado à declaração e o ZIP foi criado de novo, com os restantes
+  ficheiros iguais, byte a byte, aos testados.
